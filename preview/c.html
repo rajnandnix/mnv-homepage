@@ -142,10 +142,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <div class="a-serv"><div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Services</p>
-      <h2>How can we assist you?</h2>
-      <p>Our main expertise lies in optimising processes and streamlining financial operations within organisations. We offer comprehensive assistance to SMEs, startups and multinational corporations.</p>
+      <h2>Three pillars, one team</h2>
+      <p>Click a pillar to open it. Our main expertise lies in optimising processes and streamlining financial operations within organisations, for SMEs, startups and multinational corporations.</p>
     </div>
-    <div class="flip-grid" id="a-flips"></div>
+    <div class="panels" id="a-panels"></div>
   </div></div>
 
   <style>
@@ -295,22 +295,38 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   </div></div>
 
   <style>
-  .a-contact{padding:100px 0}
-  .cgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:64px}
+  .a-contact{padding:100px 0 112px}
   .field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
   .field label{font-size:14px;font-weight:600}
   .field input,.field select,.field textarea{font:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;transition:border-color .2s}
   .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);outline:none}
   .frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .office dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--lilac);font-weight:600;margin-top:22px}
-  .office dd{margin:6px 0 0;font-size:16px}
   .formnote{font-size:14px;color:var(--muted);margin-top:14px}
-  @media (max-width:900px){.cgrid{grid-template-columns:1fr;gap:44px}.frow{grid-template-columns:1fr}}
+  .a-ccard{display:grid;grid-template-columns:1.08fr .92fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(36,26,51,.12)}
+  .a-ccard>*,.field{min-width:0}
+  .field textarea,.field input,.field select{width:100%}
+  .a-cform{padding:46px}
+  .a-cside{background:var(--brand);color:#fff;padding:46px;display:flex;flex-direction:column}
+  .a-cside h3{font-size:23px;margin-bottom:8px}
+  .a-cside .a-csub{font-size:15px;opacity:.82;margin-bottom:26px;max-width:34ch}
+  .a-clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .a-clist li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.2)}
+  .a-clist li:first-child{border-top:0;padding-top:0}
+  .a-clist .a-ci{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#cdbce0;padding-top:4px}
+  .a-clist a,.a-clist .a-cv{color:#fff;text-decoration:none;font-size:17px;font-weight:600;display:block}
+  .a-clist a:hover{text-decoration:underline}
+  .a-clist em{display:block;font-style:normal;font-size:13px;opacity:.74;margin-top:4px}
+  .a-cfoot{margin-top:auto;padding-top:30px;font-size:14px;opacity:.8}
+  @media (max-width:900px){.a-ccard{grid-template-columns:1fr}.frow{grid-template-columns:1fr}.a-cform,.a-cside{padding:32px}.a-clist li{grid-template-columns:1fr;gap:4px}}
   </style>
   <div class="a-contact"><div class="wrap">
-    <div class="sec-head"><p class="eyebrow">Contact</p><h2>Let's find a solution that fits your needs</h2></div>
-    <div class="cgrid">
-      <form class="demo-form" novalidate>
+    <div class="sec-head">
+      <p class="eyebrow">Contact</p>
+      <h2>Tell us what you need</h2>
+      <p>Send a short message and a partner comes back to you within one working day.</p>
+    </div>
+    <div class="a-ccard">
+      <form class="demo-form a-cform" novalidate>
         <div class="frow">
           <div class="field"><label for="a-n">Full name</label><input id="a-n" name="name" autocomplete="name"></div>
           <div class="field"><label for="a-e">Work email</label><input id="a-e" name="email" type="email" autocomplete="email"></div>
@@ -319,16 +335,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
           <div class="field"><label for="a-p">Phone <span style="color:var(--muted);font-weight:400">(optional)</span></label><input id="a-p" name="phone" autocomplete="tel"></div>
           <div class="field"><label for="a-s">Service you need</label><select id="a-s" name="service"><option>Not sure yet</option><option>Corporate Tax</option><option>VAT</option><option>Transfer Pricing</option><option>Business Setup</option><option>Compliance</option><option>Business Advisory</option><option>Accounting</option><option>CFO Advisory</option><option>HR Advisory</option></select></div>
         </div>
-        <div class="field"><label for="a-m">Message</label><textarea id="a-m" name="message" rows="5"></textarea></div>
+        <div class="field"><label for="a-m">Message</label><textarea id="a-m" name="message" rows="4"></textarea></div>
         <button class="btn btn-p" type="submit">Send message</button>
         <p class="formnote" data-formnote>This is a design prototype, so the form does not send anything.</p>
       </form>
-      <dl class="office">
-        <dt>Office</dt><dd>Office 706, Sobha Ivory II, Business Bay, Dubai, United Arab Emirates</dd>
-        <dt>Phone</dt><dd>+971 56 375 0931<br>+971 4 576 7094</dd>
-        <dt>Email</dt><dd>info@mnvassociates.com</dd>
-        <dt>Hours</dt><dd>Monday to Friday, 9:00 to 18:00</dd>
-      </dl>
+      <aside class="a-cside">
+        <h3>Speak to us directly</h3>
+        <p class="a-csub">Rather talk it through first? Any of these reaches the team.</p>
+        <ul class="a-clist">
+          <li><span class="a-ci">Call</span><div><a href="tel:+971563750931">+971 56 375 0931</a><em>Monday to Friday, 9:00 to 18:00</em></div></li>
+          <li><span class="a-ci">WhatsApp</span><div><a href="https://wa.me/971563750931">+971 56 375 0931</a><em>Quickest for a short question</em></div></li>
+          <li><span class="a-ci">Email</span><div><a href="mailto:info@mnvassociates.com">info@mnvassociates.com</a><em>Answered within one working day</em></div></li>
+          <li><span class="a-ci">Office</span><div><span class="a-cv">Office 706, Sobha Ivory II</span><em>Business Bay, Dubai. Visits by appointment</em></div></li>
+        </ul>
+        <p class="a-cfoot">Landline +971 4 576 7094</p>
+      </aside>
     </div>
   </div></div>
 
@@ -343,6 +364,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   .ftag{font-weight:300;color:var(--lilac)}
   .fbase{margin-top:46px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;opacity:.6}
   @media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.fgrid{grid-template-columns:1fr;gap:30px}}
   </style>
   <footer class="a-foot"><div class="wrap">
     <div class="fgrid">
@@ -966,23 +988,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   });
   (function(){ var id = location.hash.slice(1); if (id && document.getElementById(id) && id.indexOf('template-') === 0) show(id, false); })();
 
-  /* ---------- A: flip cards ---------- */
-  var flips = document.getElementById('a-flips');
-  SERVICES.forEach(function(s){
-    var b = el('div', 'flip');
-    b.setAttribute('role', 'button');
-    b.setAttribute('tabindex', '0');
-    b.setAttribute('aria-label', s.n + ', show description');
-    b.innerHTML =
-      '<span class="flip-in">' +
-        '<span class="flip-face flip-front"><span class="pill">' + esc(s.p) + '</span><h3>' + esc(s.n) + '</h3>' +
-          '<span class="flip-hint">Hover to flip <i>&#8635;</i></span></span>' +
-        '<span class="flip-face flip-back"><span><h3>' + esc(s.n) + '</h3><p>' + esc(s.d) + '</p></span><b>Talk to us &rarr;</b></span>' +
-      '</span>';
-    b.addEventListener('click', function(){ b.classList.toggle('is-flipped'); });
-    flips.appendChild(b);
-  });
-
   /* ---------- A: honeycomb ---------- */
   var comb = document.getElementById('a-comb');
   var combDetail = document.getElementById('a-comb-detail');
@@ -1023,22 +1028,27 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     aFaq.appendChild(d);
   });
 
-  /* ---------- B: expanding panels ---------- */
-  var panels = document.getElementById('b-panels');
-  PILLARS.forEach(function(p, i){
-    var b = el('div', 'panel');
-    b.setAttribute('role', 'button');
-    b.setAttribute('tabindex', '0');
-    b.setAttribute('aria-expanded', i === 0 ? 'true' : 'false');
-    var lis = p.items.map(function(it){ return '<li><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></li>'; }).join('');
-    b.innerHTML = '<span class="pnum">0' + (i + 1) + '</span><h3>' + esc(p.n) + '</h3><p class="pline">' + esc(p.line) + '</p>' +
-      '<span class="pmore">Click to open &rarr;</span>' +
-      '<span class="pbody"><ul>' + lis + '</ul><p class="palso">Also: ' + esc(p.also) + '</p></span>';
-    b.addEventListener('click', function(){
-      panels.querySelectorAll('.panel').forEach(function(o){ o.setAttribute('aria-expanded', o === b ? 'true' : 'false'); });
+  /* ---------- expanding service panels (A and B) ---------- */
+  function buildPanels(hostId){
+    var panels = document.getElementById(hostId);
+    if (!panels) return;
+    PILLARS.forEach(function(p, i){
+      var b = el('div', 'panel');
+      b.setAttribute('role', 'button');
+      b.setAttribute('tabindex', '0');
+      b.setAttribute('aria-expanded', i === 0 ? 'true' : 'false');
+      var lis = p.items.map(function(it){ return '<li><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></li>'; }).join('');
+      b.innerHTML = '<span class="pnum">0' + (i + 1) + '</span><h3>' + esc(p.n) + '</h3><p class="pline">' + esc(p.line) + '</p>' +
+        '<span class="pmore">Click to open &rarr;</span>' +
+        '<span class="pbody"><ul>' + lis + '</ul><p class="palso">Also: ' + esc(p.also) + '</p></span>';
+      b.addEventListener('click', function(){
+        panels.querySelectorAll('.panel').forEach(function(o){ o.setAttribute('aria-expanded', o === b ? 'true' : 'false'); });
+      });
+      panels.appendChild(b);
     });
-    panels.appendChild(b);
-  });
+  }
+  buildPanels('a-panels');
+  buildPanels('b-panels');
 
   /* ---------- B: CIRCLE ladder ---------- */
   var ladder = document.getElementById('b-ladder');
@@ -1191,7 +1201,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 (function(){
   var keep = "template-c";
   document.querySelectorAll(".tpl").forEach(function(s){
-    if (s.id === keep) { s.classList.add("is-on"); } else { s.remove(); }
+    if (s.id === keep) { s.classList.add("is-on"); return; }
+    // keep shared rules alive: section stylesheets move to the head before removal
+    s.querySelectorAll("style").forEach(function(st){ document.head.appendChild(st); });
+    s.remove();
   });
   var sh = document.querySelector(".shell"); if (sh) sh.remove();
 
