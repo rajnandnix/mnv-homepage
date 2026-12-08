@@ -1152,15 +1152,169 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   });
 })();
 </script>
-<script>
+<style id="import-fix">
+/* Static capture build: nothing may depend on hover, animation, 3D or scrolling. */
+*,*::before,*::after{animation:none !important;transition:none !important}
+.a-head,.b-head,.c-head,.idx-prev{position:static !important}
+
+/* Flip cards: one flat face per card */
+.flip-in{transform:none !important;transform-style:flat !important}
+.flip-back{display:none !important}
+.flip.show-back .flip-front{display:none !important}
+.flip.show-back .flip-back{display:flex !important;transform:none !important}
+.flip:hover .flip-in{transform:none !important}
+
+/* Decorative pseudo elements are replaced with real nodes */
+.a-steps::before,.crow .cmnv::before,.crow .cother::before,
+.tier li::before,.atile li::before,.tl-item::before{content:none !important}
+.mark{flex:none;font-weight:700}
+.mark-tick{color:var(--brand)}
+.tier.feat .mark-tick{color:#fff}
+.mark-dash{color:var(--lilac)}
+.mark-arrow{position:absolute;left:0;opacity:.75}
+
+/* Hover-revealed content is shown in its resting state */
+.atile ul{max-height:none !important;opacity:1 !important}
+.panel[aria-expanded="true"] .pbody{max-height:none !important;opacity:1 !important}
+.glass div{background:rgba(255,255,255,.16) !important}
+.ghost{-webkit-text-stroke:0 !important;color:rgba(201,182,224,.34) !important}
+.hex{clip-path:none !important;background:transparent !important;position:relative}
+.hex b,.hex span{position:relative;z-index:1}
+.qtrack{display:block !important;overflow:visible !important}
+.onode{transform:none !important;margin:0 !important}
+.marquee-in{width:auto !important}
+.note-static{margin-top:20px;font-size:14px;color:var(--muted)}
+.note-static b{color:var(--brand)}
+.b-quotes .note-static,.b-aud .note-static{text-align:center}
+</style>
+<script id="import-fix-js">
 (function(){
   var keep = "template-a";
   document.querySelectorAll(".tpl").forEach(function(s){
     if (s.id === keep) { s.classList.add("is-on"); } else { s.remove(); }
   });
   var sh = document.querySelector(".shell"); if (sh) sh.remove();
-  document.querySelectorAll(".a-head,.b-head,.c-head").forEach(function(h){ h.style.position = "static"; });
-  if (typeof window.sizeOrbit === "function") { window.sizeOrbit(); }
+
+  function note(host, html){
+    if (!host) return;
+    var p = document.createElement("p");
+    p.className = "note-static";
+    p.innerHTML = html;
+    host.appendChild(p);
+  }
+  function mark(el, cls, ch){
+    var s = document.createElement("span");
+    s.className = "mark " + cls;
+    s.textContent = ch;
+    el.insertBefore(s, el.firstChild);
+  }
+
+  /* ---- Template A ---- */
+  var flips = document.querySelectorAll("#a-flips .flip");
+  flips.forEach(function(c, i){ if (i === 1 || i === 5) c.classList.add("show-back"); });
+  if (flips.length) {
+    note(document.querySelector(".a-serv .wrap"),
+      "<b>Interaction:</b> each card flips on hover to reveal its description and a link to get in touch. Two cards are shown flipped so both faces are visible.");
+  }
+
+  var steps = document.querySelector(".a-steps");
+  if (steps) {
+    var line = document.createElement("div");
+    line.style.cssText = "position:absolute;top:29px;left:9%;right:9%;border-top:2px dashed #a191b2;opacity:.55";
+    steps.insertBefore(line, steps.firstChild);
+  }
+
+  document.querySelectorAll(".hex").forEach(function(h){
+    var on = h.classList.contains("is-on");
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 100 115.47");
+    svg.setAttribute("preserveAspectRatio", "none");
+    svg.style.cssText = "position:absolute;left:0;top:0;width:100%;height:100%;z-index:0";
+    var poly = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+    poly.setAttribute("points", "50,0 100,28.87 100,86.6 50,115.47 0,86.6 0,28.87");
+    poly.setAttribute("fill", on ? "#533278" : "#f5f2f8");
+    poly.setAttribute("stroke", on ? "#533278" : "#e4deeb");
+    poly.setAttribute("stroke-width", "1");
+    svg.appendChild(poly);
+    h.insertBefore(svg, h.firstChild);
+  });
+  if (document.querySelector(".comb")) {
+    note(document.querySelector(".a-why .wrap"),
+      "<b>Interaction:</b> hovering a hexagon fills it and swaps the panel beside it to that value.");
+  }
+
+  /* ---- Template B ---- */
+  document.querySelectorAll(".panel").forEach(function(p){
+    var body = p.querySelector(".pbody");
+    if (!body) return;
+    if (p.getAttribute("aria-expanded") !== "true") { body.style.display = "none"; }
+  });
+  if (document.querySelector(".panels")) {
+    note(document.querySelector(".b-serv .wrap"),
+      "<b>Interaction:</b> clicking a pillar expands it and shrinks the other two. Taxation is shown open.");
+  }
+
+  document.querySelectorAll(".crow .cmnv").forEach(function(c){ mark(c, "mark-tick", "\u2713"); });
+  document.querySelectorAll(".crow .cother").forEach(function(c){ mark(c, "mark-dash", "\u2013"); });
+  document.querySelectorAll(".tier li").forEach(function(c){ mark(c, "mark-tick", "\u2713"); });
+
+  document.querySelectorAll(".atile").forEach(function(t, i){
+    var img = t.querySelector("img");
+    t.querySelectorAll("li").forEach(function(li){
+      li.style.paddingLeft = "0";
+      mark(li, "mark-arrow-inline", "\u2192\u00a0");
+    });
+    if (i === 1) {
+      if (img) { img.style.opacity = "1"; img.style.transform = "none"; }
+      var ov = document.createElement("span");
+      ov.style.cssText = "position:absolute;left:0;top:0;right:0;bottom:0;z-index:-1;background:linear-gradient(180deg,rgba(59,35,88,.25),rgba(36,26,51,.9))";
+      t.insertBefore(ov, t.firstChild);
+    } else if (img) { img.remove(); }
+  });
+  if (document.querySelector(".aud")) {
+    note(document.querySelector(".b-aud .wrap"),
+      "<b>Interaction:</b> each tile reveals a photograph on hover. The middle tile is shown revealed.");
+  }
+
+  var track = document.getElementById("b-quotes");
+  if (track) {
+    var slides = track.querySelectorAll(".qslide");
+    for (var i = slides.length - 1; i >= 1; i--) { slides[i].remove(); }
+    note(document.querySelector(".b-quotes .wrap"),
+      "<b>Interaction:</b> a carousel of six client quotes, advanced with the arrows. One is shown.");
+  }
+
+  /* ---- Template C ---- */
+  var marq = document.getElementById("c-marq");
+  if (marq) {
+    var strips = marq.querySelectorAll("span");
+    for (var j = strips.length - 1; j >= 1; j--) { strips[j].remove(); }
+  }
+
+  document.querySelectorAll(".tl-item").forEach(function(it){
+    var d = document.createElement("span");
+    d.style.cssText = "position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:99px;background:#fff;border:2px solid #a191b2;box-sizing:border-box";
+    it.insertBefore(d, it.firstChild);
+  });
+
+  var orbit = document.getElementById("c-orbit");
+  if (orbit) {
+    var place = function(){
+      var w = orbit.clientWidth || 460;
+      var r = w * 0.37, c = w / 2;
+      orbit.querySelectorAll(".onode").forEach(function(n, i){
+        var a = (-90 + i * 60) * Math.PI / 180;
+        var half = n.offsetWidth / 2;
+        n.style.left = (c + r * Math.cos(a) - half) + "px";
+        n.style.top = (c + r * Math.sin(a) - half) + "px";
+      });
+    };
+    place();
+    setTimeout(place, 250);
+    setTimeout(place, 900);
+    note(document.querySelector(".c-orbit .wrap"),
+      "<b>Interaction:</b> hovering a letter brings that value into the centre and swaps the text beside it.");
+  }
 })();
 </script>
 </body>
